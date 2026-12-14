@@ -14,8 +14,8 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>17</maven.compiler.release>
-    <sonar.projectKey>Rajannanew</sonar.projectKey>
-    <sonar.projectName>Rajannanews</sonar.projectName>
+    <sonar.projectKey>Devopscie2</sonar.projectKey>
+    <sonar.projectName>Devopscie2</sonar.projectName>
     <sonar.host.url>http://localhost:9000</sonar.host.url>
   </properties>
 
