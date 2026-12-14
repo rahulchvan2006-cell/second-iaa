@@ -1,6 +1,9 @@
+
 package com.example;
 
 public class SimpleCalculator {
+
+    private int unusedValue; // Intentional SonarQube issue
 
     public int add(int a, int b) {
         return a + b;
