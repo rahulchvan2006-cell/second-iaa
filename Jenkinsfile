@@ -3,8 +3,8 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK17'
-        maven 'Maven3'
+        jdk 'JDK 25'
+        maven 'Maven-3.10'
     }
 
     stages {
@@ -27,7 +27,7 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('SonarQube') {
+                withSonarQubeEnv('SonarQube-Local') {
                     bat 'mvn -B sonar:sonar -Dsonar.projectKey=SECOND_IA'
                 }
             }

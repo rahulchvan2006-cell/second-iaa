@@ -24,10 +24,11 @@ java -jar target/SECOND_IA-1.0.jar
 
 1. Install the Git, Pipeline, Pipeline: Stage View, SonarQube Scanner, JUnit,
    Credentials Binding, and Workspace Cleanup plugins.
-2. In **Manage Jenkins → Tools**, configure JDK installations named `JDK17` and
-   Maven installations named `Maven3`.
+2. In **Manage Jenkins → Tools**, configure JDK installations named `JDK 25`
+   and Maven installations named `Maven-3.10`, or update the matching names in
+   the Jenkinsfile to match your configured tools.
 3. In **Manage Jenkins → System**, configure the SonarQube server with the name
-   `SonarQube` and its reachable server URL. Store a SonarQube token in that
+   `SonarQube-Local` and its reachable server URL. Store a SonarQube token in that
    server configuration; do not put it in this repository.
 4. In **Manage Jenkins → Credentials**, add a Username with password credential
    with ID `dockerhub-credentials`. Use your Docker Hub username and an access
