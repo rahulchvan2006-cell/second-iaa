@@ -27,8 +27,10 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn -B sonar:sonar -Dsonar.projectKey=SECOND_IA'
+                withCredentials([string(credentialsId: 'SONAR_TOKEN', variable: 'SONAR_TOKEN')]) {
+                    withSonarQubeEnv('SonarQube-Local') {
+                        bat 'mvn -B sonar:sonar -Dsonar.projectKey=SECOND_IA'
+                    }
                 }
             }
         }
