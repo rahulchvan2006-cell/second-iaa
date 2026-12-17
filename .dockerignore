@@ -1,0 +1,12 @@
+.git
+.gitignore
+.project
+.classpath
+.settings
+README.md
+Jenkinsfile
+Dockerfile
+src
+pom.xml
+target/*
+!target/SECOND_IA-1.0.jar

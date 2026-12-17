@@ -3,29 +3,20 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK 25'
-        maven 'Maven-3.10'
+        jdk 'JDK17'
+        maven 'Maven3'
     }
 
     stages {
-        stage('SCM Synchronization') {
+        stage('Git Checkout') {
             steps {
-                echo 'Fetching source code from GitHub'
                 checkout scm
             }
         }
 
-        stage('Static Verification') {
+        stage('Build and Test') {
             steps {
-                echo 'Validating Maven project'
-                bat 'mvn validate'
-            }
-        }
-
-        stage('Compilation & Automated Testing') {
-            steps {
-                echo 'Compiling and executing JUnit tests'
-                bat 'mvn clean package'
+                bat 'mvn -B clean verify'
             }
             post {
                 always {
@@ -36,9 +27,49 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                echo 'Starting SonarQube analysis'
-                withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar'
+                withSonarQubeEnv('SonarQube') {
+                    bat 'mvn -B sonar:sonar -Dsonar.projectKey=SECOND_IA'
+                }
+            }
+        }
+
+        stage('Docker Image Build') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-credentials',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_TOKEN'
+                )]) {
+                    bat '''
+                        @echo off
+                        docker build --tag "%DOCKER_USER%/second_ia:latest" --tag "%DOCKER_USER%/second_ia:%BUILD_NUMBER%" .
+                    '''
+                }
+            }
+        }
+
+        stage('Docker Hub Push') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-credentials',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_TOKEN'
+                )]) {
+                    bat '''
+                        @echo off
+                        echo %DOCKER_TOKEN% | docker login --username "%DOCKER_USER%" --password-stdin
+                        if errorlevel 1 exit /b 1
+                        docker push "%DOCKER_USER%/second_ia:%BUILD_NUMBER%"
+                        if errorlevel 1 goto cleanup_fail
+                        docker push "%DOCKER_USER%/second_ia:latest"
+                        if errorlevel 1 goto cleanup_fail
+                        docker logout
+                        if errorlevel 1 exit /b 1
+                        exit /b 0
+                        :cleanup_fail
+                        docker logout
+                        exit /b 1
+                    '''
                 }
             }
         }
@@ -46,10 +77,10 @@ pipeline {
 
     post {
         success {
-            echo 'Build and SonarQube analysis completed!'
+            echo 'SECOND_IA passed build, tests, SonarQube analysis, and Docker Hub publishing.'
         }
         failure {
-            echo 'Pipeline failed. Check Console Output.'
+            echo 'SECOND_IA pipeline failed. Check Console Output.'
         }
     }
 }

@@ -6,16 +6,15 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>Devops2</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <artifactId>SECOND_IA</artifactId>
+    <version>1.0</version>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.11.0</junit.version>
-        <sonar.projectKey>Devopscie2</sonar.projectKey>
-        <sonar.projectName>Devopscie2</sonar.projectName>
-        <sonar.host.url>http://localhost:9000</sonar.host.url>
+        <sonar.projectKey>SECOND_IA</sonar.projectKey>
+        <sonar.projectName>SECOND_IA</sonar.projectName>
     </properties>
 
     <dependencies>

@@ -26,4 +26,9 @@ public class SimpleCalculatorTest {
     public void testDivide() {
         assertEquals(2, c.divide(10, 5));
     }
+
+    @Test
+    public void testDivideByZero() {
+        assertThrows(ArithmeticException.class, () -> c.divide(10, 0));
+    }
 }
